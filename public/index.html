@@ -1286,32 +1286,54 @@
     body { background-image: radial-gradient(ellipse at top, #302653, transparent 70%); }
     .filter-btn.active, .btn-add-cart { background: var(--brand); color: white; }
     .filter-btn { text-transform: none; }
-    .catalogue { max-width: 460px; margin: 0 auto 24px; }
+    body { background: #15131d; }
+    body::before, .product-card::before { display: none; }
+    .header, .filter-btn, .filter-btn.active { box-shadow: none; }
+    .filter-btn { border-width: 1px; }
+    .catalogue { max-width: 960px; margin: 0 auto 24px; }
     #productsGrid {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      margin: 0;
+      --card-width: min(85%, 440px);
+      display: flex; position: relative; gap: 0; overflow-x: auto;
+      scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0;
+      overscroll-behavior-x: contain;
     }
     #productsGrid::-webkit-scrollbar { display: none; }
-    #productsGrid > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+    #productsGrid::before, #productsGrid::after {
+      content: ""; flex: 0 0 calc((100% - var(--card-width)) / 2);
+    }
+    #productsGrid > * { flex: 0 0 var(--card-width); min-width: 0; scroll-snap-align: center; }
     .product-card, .product-card:hover {
-      transform: none; box-shadow: none; border: 1px solid #7366ad;
+      aspect-ratio: 1; background: transparent; border: 0; border-radius: 0;
+      box-shadow: none; transform: none; backdrop-filter: none; padding: 3px;
+    }
+    .product-face {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      border-radius: 20px; background: #201d29;
+      transform: perspective(860px) rotateY(var(--angle, 0deg)) scale(var(--scale, 1));
     }
     .product-image, .modal-main-image, .modal-add-cart-image {
-      aspect-ratio: 1; height: auto; object-fit: contain; background: #100e19;
+      aspect-ratio: 1; height: auto; object-fit: contain;
     }
-    .product-info { padding: 14px; }
-    .product-name { font-size: 20px; }
-    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; }
-    .carousel-controls[hidden] { display: none; }
-    .carousel-controls button {
-      width: 44px; height: 44px; background: var(--brand); color: white;
-      border: 0; border-radius: 50%; font-size: 22px; cursor: pointer;
+    .product-face .product-image { display: block; height: 100%; background: #16141c; border-radius: 0; }
+    .product-info {
+      position: absolute; inset: auto 0 0; padding: 42px 16px 16px; gap: 9px;
+      align-items: flex-start; background: linear-gradient(transparent, rgba(10,8,16,.91));
+      pointer-events: none;
     }
-    .carousel-controls button:disabled { opacity: .35; cursor: default; }
+    .product-name { margin: 0; color: white; font-size: clamp(20px, 5vw, 30px); text-shadow: none; overflow-wrap: anywhere; }
+    .product-name button { font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; pointer-events: auto; }
+    .product-info .btn-add-cart {
+      pointer-events: auto; width: auto; min-height: 44px; padding: 8px 17px;
+      border: 0; border-radius: 24px; font-size: 14px; background: var(--brand); color: white;
+    }
+    .product-info .btn-add-cart:hover:not(:disabled) { background: #6655c8; }
+    .product-info .btn-add-cart:disabled { background: #44404c; opacity: 1; }
+    .product-price { position: absolute; top: 12px; right: 12px; margin: 0;
+      color: white; background: #201d29e8; border-radius: 12px; padding: 6px 9px; font-size: 12px; }
+    .product-price span { color: white; text-shadow: none; }
+    .product-badges { position: absolute; left: 12px; top: 12px; right: 135px; }
+    .product-badges .badge { animation: none; background: #24202b; box-shadow: none; }
+    @media (prefers-reduced-motion: reduce) { .product-face { transform: none; } }
   </style>
 </head>
 <body>
@@ -1341,11 +1363,6 @@
   <div class="container">
     <section class="catalogue" aria-label="Catalogue des produits" aria-roledescription="carrousel">
       <div class="products-grid" id="productsGrid" tabindex="0" aria-label="Produits"></div>
-      <div class="carousel-controls" id="carouselControls" hidden>
-        <button id="previousSlide" aria-label="Produit précédent">‹</button>
-        <span id="slideCount" aria-live="polite"></span>
-        <button id="nextSlide" aria-label="Produit suivant">›</button>
-      </div>
     </section>
 
     <div class="admin-link">
@@ -1442,6 +1459,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=carousel1" defer></script>
+  <script src="/app.js?v=carousel2" defer></script>
 </body>
 </html>

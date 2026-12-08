@@ -126,27 +126,32 @@ function loadProducts() {
     const image = element('img', { className: 'product-image', src: product.image, alt: product.name });
     image.loading = 'lazy';
     const info = element('div', { className: 'product-info' });
-    info.appendChild(element('div', { className: 'product-name', text: product.name }));
+    const title = element('h2', { className: 'product-name' });
+    title.appendChild(element('button', { text: product.name }));
+    info.appendChild(title);
+    const face = element('div', { className: 'product-face' });
+    image.draggable = false;
     const badges = element('div', { className: 'product-badges' });
     if (product.isNew && product.newUntil && new Date().toISOString().slice(0, 10) <= product.newUntil) badges.appendChild(badge('✨ NOUVEAU', 'new'));
     if (product.promoTariffs) badges.appendChild(badge('🏷️ PROMO', 'promo'));
     if (product.stock === 'Stock limité') badges.appendChild(badge('⚠️ STOCK LIMITÉ', 'stock'));
     if (product.stock === 'Rupture de stock' || product.stock === 0) badges.appendChild(badge('❌ RUPTURE', 'rupture'));
-    info.appendChild(badges);
+
     const firstTariff = parseTariffs(product)[0];
     const price = element('div', { className: 'product-price', text: 'À partir de ' });
     price.appendChild(element('span', { text: firstTariff ? `${firstTariff.price.toFixed(2)}€` : 'N/A' }));
-    info.appendChild(price);
+
     const unavailable = product.stock === 'Rupture de stock' || product.stock === 0;
-    const add = element('button', { className: 'btn-add-cart', text: unavailable ? 'Rupture' : 'Ajouter au panier 🛒', disabled: unavailable });
+    const add = element('button', { className: 'btn-add-cart', text: unavailable ? 'Rupture' : 'Ajouter au panier', disabled: unavailable });
     add.addEventListener('click', event => { event.stopPropagation(); openAddCartModal(product); });
     info.appendChild(add);
-    card.append(image, info);
+    face.append(image, badges, price, info);
+    card.appendChild(face);
     card.addEventListener('click', () => openProductModal(product));
     grid.appendChild(card);
   }
   grid.scrollLeft = 0;
-  $('carouselControls').hidden = products.length < 2;
+
   updateCarousel();
   if (!products.length) grid.appendChild(element('div', { text: 'Aucun produit trouvé' }));
 }
@@ -159,11 +164,14 @@ function slideIndex() {
 }
 
 function updateCarousel() {
-  const index = slideIndex();
-  const total = track.children.length;
-  $('previousSlide').disabled = index <= 0;
-  $('nextSlide').disabled = index >= total - 1;
-  $('slideCount').textContent = total ? `${index + 1} / ${total}` : '';
+  const cards = track.children;
+  if (!cards.length || !cards[0].clientWidth) return;
+  const position = track.scrollLeft / cards[0].getBoundingClientRect().width;
+  for (let i = 0; i < cards.length; i++) {
+    const distance = Math.max(-1, Math.min(1, i - position));
+    cards[i].style.setProperty('--angle', `${-14 * distance}deg`);
+    cards[i].style.setProperty('--scale', String(1 - .09 * Math.abs(distance)));
+  }
 }
 
 function moveSlide(direction) {
@@ -177,8 +185,28 @@ function moveSlide(direction) {
 
 track.addEventListener('scroll', updateCarousel, { passive: true });
 window.addEventListener('resize', updateCarousel);
-$('previousSlide').addEventListener('click', () => moveSlide(-1));
-$('nextSlide').addEventListener('click', () => moveSlide(1));
+// Touch and trackpad gestures use native horizontal scrolling.
+let mouseStart = null;
+let suppressClick = false;
+track.addEventListener('pointerdown', event => {
+  suppressClick = false;
+  if (event.pointerType === 'mouse' && event.button === 0) mouseStart = event.clientX;
+});
+window.addEventListener('pointerup', event => {
+  if (mouseStart === null || event.pointerType !== 'mouse') return;
+  const delta = event.clientX - mouseStart;
+  mouseStart = null;
+  if (Math.abs(delta) < 30) return;
+  suppressClick = true;
+  moveSlide(delta < 0 ? 1 : -1);
+});
+window.addEventListener('blur', () => { mouseStart = null; });
+track.addEventListener('click', event => {
+  if (!suppressClick || !event.detail) return;
+  event.preventDefault();
+  event.stopPropagation();
+  suppressClick = false;
+}, true);
 track.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
