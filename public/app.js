@@ -117,11 +117,18 @@ function createFilters() {
 
 function badge(text, type) { return element('span', { className: `badge badge-${type}`, text }); }
 
+let carouselCount = 0;
+
 function loadProducts() {
   const grid = $('productsGrid');
   grid.replaceChildren();
   const products = shopData.products.filter(p => currentFilter === 'Tous' || p.category === currentFilter);
-  for (const product of products) {
+  carouselCount = products.length;
+  // Two extra cards at each end keep both neighbours visible across the seam.
+  const slides = carouselCount > 1
+    ? [...products.slice(-2), ...products, ...products.slice(0, 2)]
+    : products;
+  for (const product of slides) {
     const card = element('article', { className: 'product-card' });
     const image = element('img', { className: 'product-image', src: product.image, alt: product.name });
     image.loading = 'lazy';
@@ -142,7 +149,10 @@ function loadProducts() {
     price.appendChild(element('span', { text: firstTariff ? `${firstTariff.price.toFixed(2)}€` : 'N/A' }));
 
     const unavailable = product.stock === 'Rupture de stock' || product.stock === 0;
-    const add = element('button', { className: 'btn-add-cart', text: unavailable ? 'Rupture' : 'Ajouter au panier', disabled: unavailable });
+    const add = element('button', { className: 'btn-add-cart', disabled: unavailable });
+    add.title = unavailable ? `${product.name} en rupture de stock` : `Ajouter ${product.name} au panier`;
+    add.setAttribute('aria-label', add.title);
+    add.appendChild($('addCartIcon').content.cloneNode(true));
     add.addEventListener('click', event => { event.stopPropagation(); openAddCartModal(product); });
     info.appendChild(add);
     face.append(image, badges, price, info);
@@ -150,7 +160,7 @@ function loadProducts() {
     card.addEventListener('click', () => openProductModal(product));
     grid.appendChild(card);
   }
-  grid.scrollLeft = 0;
+  grid.scrollLeft = carouselCount > 1 ? 2 * grid.firstElementChild.getBoundingClientRect().width : 0;
 
   updateCarousel();
   if (!products.length) grid.appendChild(element('div', { text: 'Aucun produit trouvé' }));
@@ -166,11 +176,20 @@ function slideIndex() {
 function updateCarousel() {
   const cards = track.children;
   if (!cards.length || !cards[0].clientWidth) return;
-  const position = track.scrollLeft / cards[0].getBoundingClientRect().width;
+  const width = cards[0].getBoundingClientRect().width;
+  let position = track.scrollLeft / width;
+  const nearest = Math.round(position);
+  if (carouselCount > 1 && Math.abs(position - nearest) * width < 1 &&
+      (nearest < 2 || nearest >= carouselCount + 2)) {
+    const canonical = 2 + ((nearest - 2) % carouselCount + carouselCount) % carouselCount;
+    track.scrollLeft = canonical * width;
+    position = canonical;
+  }
   for (let i = 0; i < cards.length; i++) {
+    cards[i].inert = Math.abs(i - position) > .5;
     const distance = Math.max(-1, Math.min(1, i - position));
     cards[i].style.setProperty('--angle', `${-14 * distance}deg`);
-    cards[i].style.setProperty('--scale', String(1 - .09 * Math.abs(distance)));
+    cards[i].style.setProperty('--scale', String(1 - .045 * Math.abs(distance)));
   }
 }
 

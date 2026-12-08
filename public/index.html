@@ -1010,23 +1010,8 @@
       border: 1px solid rgba(154, 138, 243, 0.2);
     }
 
-    .admin-link {
-      text-align: center;
-      margin-top: 15px;
-      margin-bottom: 15px;
-      font-size: 11px;
-    }
 
-    .admin-link a {
-      color: #b4a7fa;
-      text-decoration: none;
-      font-weight: bold;
-      transition: all 0.3s ease;
-    }
 
-    .admin-link a:hover {
-      color: #d8d1ff;
-    }
 
     .loading-overlay {
       display: none;
@@ -1292,7 +1277,7 @@
     .filter-btn { border-width: 1px; }
     .catalogue { max-width: 960px; margin: 0 auto 24px; }
     #productsGrid {
-      --card-width: min(85%, 440px);
+      --card-width: min(70%, 440px);
       display: flex; position: relative; gap: 0; overflow-x: auto;
       scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0;
       overscroll-behavior-x: contain;
@@ -1317,13 +1302,17 @@
     .product-face .product-image { display: block; height: 100%; background: #16141c; border-radius: 0; }
     .product-info {
       position: absolute; inset: auto 0 0; padding: 42px 16px 16px; gap: 9px;
-      align-items: flex-start; background: linear-gradient(transparent, rgba(10,8,16,.91));
+      flex-direction: row; align-items: flex-end; justify-content: space-between; background: linear-gradient(transparent, rgba(10,8,16,.91));
       pointer-events: none;
     }
-    .product-name { margin: 0; color: white; font-size: clamp(20px, 5vw, 30px); text-shadow: none; overflow-wrap: anywhere; }
-    .product-name button { font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; pointer-events: auto; }
+    .product-name { margin: 0; min-width: 0; color: var(--brand); font-size: clamp(20px, 5vw, 30px); text-shadow: none; overflow-wrap: anywhere; }
+    .product-name button {
+      max-width: 100%; -webkit-text-stroke: 1.6px #f2edff; paint-order: stroke fill;
+      text-shadow: 0 0 3px #fff, 0 0 8px #cfc4ff;
+      font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; pointer-events: auto; }
     .product-info .btn-add-cart {
-      pointer-events: auto; width: auto; min-height: 44px; padding: 8px 17px;
+      pointer-events: auto; display: grid; place-items: center; flex: 0 0 44px;
+      width: 44px; height: 44px; padding: 0;
       border: 0; border-radius: 24px; font-size: 14px; background: var(--brand); color: white;
     }
     .product-info .btn-add-cart:hover:not(:disabled) { background: #6655c8; }
@@ -1358,6 +1347,13 @@
     </div>
   </div>
 
+  <template id="addCartIcon">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 4h3l2.4 11h11.3l1.5-6M6 8h5M16 3v6m-3-3h6"/>
+      <circle cx="9" cy="19" r="1.3"/><circle cx="18" cy="19" r="1.3"/>
+    </svg>
+  </template>
   <div class="filter-section" id="filterSection"></div>
 
   <div class="container">
@@ -1365,9 +1361,6 @@
       <div class="products-grid" id="productsGrid" tabindex="0" aria-label="Produits"></div>
     </section>
 
-    <div class="admin-link">
-      <a href="/admin">Accès Admin</a>
-    </div>
   </div>
 
   <div id="modalAddCart" class="modal-add-cart">
@@ -1459,6 +1452,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=carousel2" defer></script>
+  <script src="/app.js?v=carousel4" defer></script>
 </body>
 </html>
