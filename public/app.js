@@ -101,8 +101,16 @@ function createFilters() {
   const section = $('filterSection');
   section.replaceChildren();
   ['Tous', 'WEED', 'HASH', 'EXTRA'].forEach(category => {
-    const button = element('button', { className: `filter-btn${category === currentFilter ? ' active' : ''}`, text: category });
-    button.addEventListener('click', () => { currentFilter = category; createFilters(); loadProducts(); });
+    const button = element('button', { className: `filter-btn${category === currentFilter ? ' active' : ''}`, text: category[0] + category.slice(1).toLowerCase() });
+    button.setAttribute('aria-pressed', String(category === currentFilter));
+    button.addEventListener('click', () => {
+      currentFilter = category;
+      for (const filter of section.children) {
+        filter.classList.toggle('active', filter === button);
+        filter.setAttribute('aria-pressed', String(filter === button));
+      }
+      loadProducts();
+    });
     section.appendChild(button);
   });
 }
@@ -137,8 +145,45 @@ function loadProducts() {
     card.addEventListener('click', () => openProductModal(product));
     grid.appendChild(card);
   }
+  grid.scrollLeft = 0;
+  $('carouselControls').hidden = products.length < 2;
+  updateCarousel();
   if (!products.length) grid.appendChild(element('div', { text: 'Aucun produit trouvé' }));
 }
+
+const track = $('productsGrid');
+function slideIndex() {
+  if (track.children.length < 2) return 0;
+  const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+  return Math.round(track.scrollLeft / step);
+}
+
+function updateCarousel() {
+  const index = slideIndex();
+  const total = track.children.length;
+  $('previousSlide').disabled = index <= 0;
+  $('nextSlide').disabled = index >= total - 1;
+  $('slideCount').textContent = total ? `${index + 1} / ${total}` : '';
+}
+
+function moveSlide(direction) {
+  const target = track.children[slideIndex() + direction];
+  if (!target) return;
+  track.scrollTo({
+    left: target.offsetLeft - track.children[0].offsetLeft,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+}
+
+track.addEventListener('scroll', updateCarousel, { passive: true });
+window.addEventListener('resize', updateCarousel);
+$('previousSlide').addEventListener('click', () => moveSlide(-1));
+$('nextSlide').addEventListener('click', () => moveSlide(1));
+track.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  moveSlide(event.key === 'ArrowLeft' ? -1 : 1);
+});
 
 function openAddCartModal(product) {
   currentProduct = product;
