@@ -1324,8 +1324,8 @@
     }
     .product-name { margin: 0; min-width: 0; color: var(--brand); font-size: clamp(20px, 5vw, 30px); text-shadow: none; overflow-wrap: anywhere; }
     .product-name button {
-      max-width: 100%; -webkit-text-stroke: 0;
-      text-shadow: 0 0 4px #5645B899;
+      max-width: 100%; -webkit-text-stroke: 1.6px #f2edff; paint-order: stroke fill;
+      text-shadow: 0 0 3px #fff, 0 0 8px #cfc4ff;
       font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; pointer-events: auto; }
     .product-info .btn-add-cart {
       pointer-events: auto; display: grid; place-items: center; flex: 0 0 44px;
@@ -1369,7 +1369,7 @@
     #openContest { display: block; width: 100%; padding: 0; overflow: hidden;
       background: #000; border: 0; border-radius: 16px; cursor: pointer; }
     #openContest img { display: block; width: 100%; height: auto; }
-    #openContest:focus-visible, #productsGrid:focus-visible, #productsGrid button:focus-visible { outline: 2px solid #5645B8; outline-offset: 3px; }
+    #openContest:focus-visible { outline: 2px solid #5645B8; outline-offset: 3px; }
     #contestSheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 520px);
       max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain;
       background: #16131d; color: white; border: 1px solid #6959a1; border-radius: 22px 22px 0 0;

@@ -72,6 +72,9 @@ async function loadShop() {
     });
     if (!response.ok) throw new Error('Accès Telegram requis');
     shopData = await response.json();
+    if (shopData.shop_settings?.shop_enabled === false) {
+      alert(shopData.shop_settings?.maintenance_message || 'La boutique est momentanément indisponible.');
+    }
     const concoursActive = shopData.concours?.active === true;
     $('concoursBanner').hidden = !concoursActive;
     $('concoursText').textContent = concoursActive ? (shopData.concours?.description || '') : '';
@@ -98,44 +101,136 @@ function createFilters() {
   const section = $('filterSection');
   section.replaceChildren();
   ['Tous', 'WEED', 'HASH', 'EXTRA'].forEach(category => {
-    const button = element('button', { className: `filter-btn${category === currentFilter ? ' active' : ''}`, text: category });
-    button.addEventListener('click', () => { currentFilter = category; createFilters(); loadProducts(); });
+    const button = element('button', { className: `filter-btn${category === currentFilter ? ' active' : ''}`, text: category[0] + category.slice(1).toLowerCase() });
+    button.setAttribute('aria-pressed', String(category === currentFilter));
+    button.addEventListener('click', () => {
+      currentFilter = category;
+      for (const filter of section.children) {
+        filter.classList.toggle('active', filter === button);
+        filter.setAttribute('aria-pressed', String(filter === button));
+      }
+      loadProducts();
+    });
     section.appendChild(button);
   });
 }
 
 function badge(text, type) { return element('span', { className: `badge badge-${type}`, text }); }
 
+let carouselCount = 0;
+
 function loadProducts() {
   const grid = $('productsGrid');
   grid.replaceChildren();
   const products = shopData.products.filter(p => currentFilter === 'Tous' || p.category === currentFilter);
-  for (const product of products) {
+  carouselCount = products.length;
+  // Two extra cards at each end keep both neighbours visible across the seam.
+  const slides = carouselCount > 1
+    ? [...products.slice(-2), ...products, ...products.slice(0, 2)]
+    : products;
+  for (const product of slides) {
     const card = element('article', { className: 'product-card' });
     const image = element('img', { className: 'product-image', src: product.image, alt: product.name });
     image.loading = 'lazy';
     const info = element('div', { className: 'product-info' });
-    info.appendChild(element('div', { className: 'product-name', text: product.name }));
+    const title = element('h2', { className: 'product-name' });
+    title.appendChild(element('button', { text: product.name }));
+    info.appendChild(title);
+    const face = element('div', { className: 'product-face' });
+    image.draggable = false;
     const badges = element('div', { className: 'product-badges' });
     if (product.isNew && product.newUntil && new Date().toISOString().slice(0, 10) <= product.newUntil) badges.appendChild(badge('✨ NOUVEAU', 'new'));
     if (product.promoTariffs) badges.appendChild(badge('🏷️ PROMO', 'promo'));
     if (product.stock === 'Stock limité') badges.appendChild(badge('⚠️ STOCK LIMITÉ', 'stock'));
     if (product.stock === 'Rupture de stock' || product.stock === 0) badges.appendChild(badge('❌ RUPTURE', 'rupture'));
-    info.appendChild(badges);
+
     const firstTariff = parseTariffs(product)[0];
     const price = element('div', { className: 'product-price', text: 'À partir de ' });
     price.appendChild(element('span', { text: firstTariff ? `${firstTariff.price.toFixed(2)}€` : 'N/A' }));
-    info.appendChild(price);
+
     const unavailable = product.stock === 'Rupture de stock' || product.stock === 0;
-    const add = element('button', { className: 'btn-add-cart', text: unavailable ? 'Rupture' : 'Ajouter au panier 🛒', disabled: unavailable });
+    const add = element('button', { className: 'btn-add-cart', disabled: unavailable });
+    add.title = unavailable ? `${product.name} en rupture de stock` : `Ajouter ${product.name} au panier`;
+    add.setAttribute('aria-label', add.title);
+    add.appendChild($('addCartIcon').content.cloneNode(true));
     add.addEventListener('click', event => { event.stopPropagation(); openAddCartModal(product); });
     info.appendChild(add);
-    card.append(image, info);
+    face.append(image, badges, price, info);
+    card.appendChild(face);
     card.addEventListener('click', () => openProductModal(product));
     grid.appendChild(card);
   }
+  grid.scrollLeft = carouselCount > 1 ? 2 * grid.firstElementChild.getBoundingClientRect().width : 0;
+
+  updateCarousel();
   if (!products.length) grid.appendChild(element('div', { text: 'Aucun produit trouvé' }));
 }
+
+const track = $('productsGrid');
+function slideIndex() {
+  if (track.children.length < 2) return 0;
+  const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+  return Math.round(track.scrollLeft / step);
+}
+
+function updateCarousel() {
+  const cards = track.children;
+  if (!cards.length || !cards[0].clientWidth) return;
+  const width = cards[0].getBoundingClientRect().width;
+  let position = track.scrollLeft / width;
+  const nearest = Math.round(position);
+  if (carouselCount > 1 && Math.abs(position - nearest) * width < 1 &&
+      (nearest < 2 || nearest >= carouselCount + 2)) {
+    const canonical = 2 + ((nearest - 2) % carouselCount + carouselCount) % carouselCount;
+    track.scrollLeft = canonical * width;
+    position = canonical;
+  }
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].inert = Math.abs(i - position) > .5;
+    const distance = Math.max(-1, Math.min(1, i - position));
+    cards[i].style.setProperty('--angle', `${-14 * distance}deg`);
+    cards[i].style.setProperty('--scale', String(1 - .045 * Math.abs(distance)));
+  }
+}
+
+function moveSlide(direction) {
+  const target = track.children[slideIndex() + direction];
+  if (!target) return;
+  track.scrollTo({
+    left: target.offsetLeft - track.children[0].offsetLeft,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+}
+
+track.addEventListener('scroll', updateCarousel, { passive: true });
+window.addEventListener('resize', updateCarousel);
+// Touch and trackpad gestures use native horizontal scrolling.
+let mouseStart = null;
+let suppressClick = false;
+track.addEventListener('pointerdown', event => {
+  suppressClick = false;
+  if (event.pointerType === 'mouse' && event.button === 0) mouseStart = event.clientX;
+});
+window.addEventListener('pointerup', event => {
+  if (mouseStart === null || event.pointerType !== 'mouse') return;
+  const delta = event.clientX - mouseStart;
+  mouseStart = null;
+  if (Math.abs(delta) < 30) return;
+  suppressClick = true;
+  moveSlide(delta < 0 ? 1 : -1);
+});
+window.addEventListener('blur', () => { mouseStart = null; });
+track.addEventListener('click', event => {
+  if (!suppressClick || !event.detail) return;
+  event.preventDefault();
+  event.stopPropagation();
+  suppressClick = false;
+}, true);
+track.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  moveSlide(event.key === 'ArrowLeft' ? -1 : 1);
+});
 
 function openAddCartModal(product) {
   currentProduct = product;
@@ -211,11 +306,12 @@ function openDeliveryModal() {
   if (!tg?.initData) return alert('Ouvre la boutique depuis Telegram pour commander.');
   selectedDeliveryOption = null;
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const minimumDelivery = Number(shopData.shop_settings?.minimum_delivery ?? 50);
   const container = $('deliveryOptionsContainer');
   container.replaceChildren();
   $('deliveryWarning').replaceChildren();
-  for (const option of [{ label: '🏪 Sur place', value: 'sur_place' }, { label: '🚚 Livraison (min. 50€)', value: 'livraison' }]) {
-    const disabled = option.value === 'livraison' && total < 50;
+  for (const option of [{ label: '🏪 Sur place', value: 'sur_place' }, { label: `🚚 Livraison (min. ${minimumDelivery}€)`, value: 'livraison' }]) {
+    const disabled = option.value === 'livraison' && total < minimumDelivery;
     const button = element('button', { className: 'quantity-btn', text: option.label, disabled });
     button.addEventListener('click', () => {
       container.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
@@ -224,7 +320,7 @@ function openDeliveryModal() {
     });
     container.appendChild(button);
   }
-  if (total < 50) $('deliveryWarning').appendChild(element('div', { className: 'warning-message', text: `Livraison disponible à partir de 50€ (actuellement ${total.toFixed(2)}€).` }));
+  if (total < minimumDelivery) $('deliveryWarning').appendChild(element('div', { className: 'warning-message', text: `Livraison disponible à partir de ${minimumDelivery}€ (actuellement ${total.toFixed(2)}€).` }));
   $('deliveryModal').classList.add('active');
 }
 
@@ -291,7 +387,13 @@ function openProductModal(product) {
   $('productModal').classList.add('active');
 }
 
-$('concoursBanner').addEventListener('click', () => { $('concoursBanner').classList.toggle('expanded'); $('concoursText').classList.toggle('expanded'); $('concoursPreview').classList.toggle('hidden'); });
+const contestSheet = $('contestSheet');
+$('openContest').addEventListener('click', () => contestSheet.showModal());
+contestSheet.addEventListener('click', event => {
+  if (event.target !== contestSheet) return;
+  const bounds = contestSheet.getBoundingClientRect();
+  if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right) contestSheet.close();
+});
 $('closeAddCartButton').addEventListener('click', closeAddCartModal);
 $('cancelAddCartButton').addEventListener('click', closeAddCartModal);
 $('confirmAddCartButton').addEventListener('click', confirmAddToCart);
