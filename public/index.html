@@ -8,9 +8,17 @@
   <style>
     @font-face {
       font-family: 'Coolvetica Shop';
-      src: local('Coolvetica Rg'), local('Coolvetica Regular'), local('CoolveticaRg-Regular'), local('Coolvetica');
+      src: url('/fonts/CoolveticaLt-Regular.woff2') format('woff2');
       font-style: normal;
-      font-weight: 400;
+      font-weight: 300;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Coolvetica Shop';
+      src: url('/fonts/CoolveticaRg-Bold.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
     }
     button, input, select, textarea { font-family: inherit; }
 
@@ -21,6 +29,7 @@
     }
 
     body {
+      font-weight: 300;
       font-family: 'Coolvetica Shop', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: #110e20;
       background-image: 
@@ -53,7 +62,7 @@
       width: 100%;
       height: 100%;
       font-size: 120px;
-      font-weight: bold;
+      font-weight: 300;
       color: rgba(20, 20, 20, 0.08);
       white-space: pre;
       pointer-events: none;
@@ -105,7 +114,7 @@
 
     .logo-text {
       font-size: 100px;
-      font-weight: bold;
+      font-weight: 300;
       color: #b4a7fa;
       text-shadow: 0 0 20px rgba(154, 138, 243, 0.4);
       letter-spacing: 10px;
@@ -123,14 +132,14 @@
       font-size: 32px;
       margin-bottom: 5px;
       text-shadow: 0 0 8px rgba(154, 138, 243, 0.2);
-      font-weight: 700;
+      font-weight: 300;
       letter-spacing: 2px;
     }
 
     .header p {
       color: #d8d1ff;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 300;
       letter-spacing: 0.5px;
     }
 
@@ -171,7 +180,7 @@
     .concours-preview {
       color: #ffffff;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 300;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
       transition: opacity 0.3s ease;
     }
@@ -225,7 +234,7 @@
       border-radius: 20px;
       cursor: pointer;
       transition: all 0.3s ease;
-      font-weight: 600;
+      font-weight: 300;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -317,7 +326,7 @@
 
     .product-name {
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 300;
       color: #d8d1ff;
       margin-bottom: 4px;
       line-height: 1.1;
@@ -336,7 +345,7 @@
       padding: 2px 4px;
       border-radius: 3px;
       font-size: 8px;
-      font-weight: bold;
+      font-weight: 300;
       animation: pulse 2s infinite;
     }
 
@@ -382,7 +391,7 @@
 
     .product-price span {
       color: #d8d1ff;
-      font-weight: bold;
+      font-weight: 300;
       text-shadow: 0 0 5px rgba(154, 138, 243, 0.3);
     }
 
@@ -394,7 +403,7 @@
       color: #b4a7fa;
       border-radius: 4px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 300;
       font-size: 9px;
       transition: all 0.2s ease;
     }
@@ -448,7 +457,7 @@
       align-items: center;
       justify-content: center;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 300;
     }
 
     .cart-panel {
@@ -514,7 +523,7 @@
 
     .cart-item-name {
       color: #d8d1ff;
-      font-weight: bold;
+      font-weight: 300;
       margin-bottom: 5px;
       font-size: 12px;
     }
@@ -540,7 +549,7 @@
       color: #b4a7fa;
       cursor: pointer;
       border-radius: 4px;
-      font-weight: bold;
+      font-weight: 300;
       transition: all 0.2s ease;
     }
 
@@ -579,7 +588,7 @@
 
     .cart-total span {
       color: #ff6b6b;
-      font-weight: bold;
+      font-weight: 300;
     }
 
     .btn-checkout {
@@ -590,7 +599,7 @@
       color: #6bc34a;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 300;
       transition: all 0.3s ease;
       font-size: 12px;
     }
@@ -608,7 +617,7 @@
       color: #b4a7fa;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 300;
       transition: all 0.3s ease;
       font-size: 12px;
     }
@@ -698,7 +707,7 @@
     .modal-add-cart-section label {
       display: block;
       color: #b4a7fa;
-      font-weight: bold;
+      font-weight: 300;
       margin-bottom: 12px;
       font-size: 12px;
     }
@@ -716,7 +725,7 @@
       color: #d8d1ff;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 300;
       font-size: 12px;
       transition: all 0.3s ease;
     }
@@ -753,7 +762,7 @@
     .custom-price-section label {
       display: block;
       color: #b4a7fa;
-      font-weight: bold;
+      font-weight: 300;
       margin-bottom: 8px;
       font-size: 12px;
     }
@@ -771,7 +780,7 @@
       border: 2px solid rgba(154, 138, 243, 0.3);
       color: #d8d1ff;
       border-radius: 6px;
-      font-weight: bold;
+      font-weight: 300;
       font-size: 12px;
       transition: all 0.3s ease;
     }
@@ -814,7 +823,7 @@
       color: #a0b0c0;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 300;
       transition: all 0.3s ease;
       font-size: 11px;
     }
@@ -831,7 +840,7 @@
       color: #6bc34a;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 300;
       transition: all 0.3s ease;
       font-size: 11px;
     }
@@ -898,7 +907,7 @@
 
     .modal-title {
       font-size: 18px;
-      font-weight: bold;
+      font-weight: 300;
       color: #d8d1ff;
       margin-bottom: 12px;
       margin-top: 8px;
@@ -983,7 +992,7 @@
     }
 
     .tariff-price {
-      font-weight: bold;
+      font-weight: 300;
       color: #b4a7fa;
     }
 
@@ -996,7 +1005,7 @@
 
     .tariff-price-promo {
       color: #ff6b6b;
-      font-weight: bold;
+      font-weight: 300;
     }
 
     .modal-videos {
@@ -1007,7 +1016,7 @@
       color: #b4a7fa;
       font-size: 12px;
       margin-bottom: 8px;
-      font-weight: bold;
+      font-weight: 300;
     }
 
     .video-player {
@@ -1326,7 +1335,7 @@
     .product-info .btn-add-cart:hover:not(:disabled) { background: #6655c8; }
     .product-info .btn-add-cart:disabled { background: #44404c; opacity: 1; }
     .product-price { position: absolute; top: 12px; right: 12px; margin: 0;
-      color: white; background: #201d29e8; border-radius: 12px; padding: 6px 9px; font-size: 12px; }
+      color: white; background: #5645B8; border-radius: 12px; padding: 6px 9px; font-size: 12px; }
     .product-price span { color: white; text-shadow: none; }
     .product-badges { position: absolute; left: 12px; top: 12px; right: 135px; }
     .product-badges .badge { animation: none; background: #24202b; box-shadow: none; }
@@ -1354,10 +1363,10 @@
     #productsGrid .product-card { overflow: visible; padding: 5px; }
     .product-face { border: 2px solid #5645b8;
       box-shadow: 0 0 3px 1px #fff, 0 0 9px #ffffff90, 0 0 13px #5645b899; }
-    .contest-footer { max-width: 440px; margin: 4px auto 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
-    #openContest { display: flex; justify-content: space-between; align-items: center; width: 100%;
+    .contest-footer { width: min(100%, 260px); margin: 4px auto 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+    #openContest { display: flex; justify-content: center; gap: .5em; text-align: center; align-items: center; width: 100%;
       background: #171322; border: 1px solid #7565b7; border-radius: 16px; padding: 16px 20px;
-      color: white; font: inherit; font-weight: 650; cursor: pointer; }
+      color: white; font: 700 1.125rem/1.3 'Coolvetica Shop', Arial, sans-serif; cursor: pointer; }
     #contestSheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 520px);
       max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain;
       background: #16131d; color: white; border: 1px solid #6959a1; border-radius: 22px 22px 0 0;
@@ -1372,6 +1381,9 @@
     #concoursText { white-space: pre-line; line-height: 1.55; }
     @keyframes contest-rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { #contestSheet[open] { animation: none; } }
+    h1, h2, h3, .header h1, .modal-title, .product-name, .product-name button,
+    .cart-item-name, .modal-add-cart-section label { font-weight: 700; }
+    button, input, select, textarea { font-weight: inherit; }
   </style>
 </head>
 <body>
