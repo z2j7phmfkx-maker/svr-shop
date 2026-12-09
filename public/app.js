@@ -172,7 +172,7 @@ function loadProducts() {
   if (!products.length) grid.appendChild(element('div', { text: 'Aucun produit trouvé' }));
 }
 
-const frameGlow = '0 0 7px 0px #5645B8';
+const frameGlow = '0 0 7px 0 #5645B8, 0 0 17px 0 rgba(188, 178, 238, 0.48)';
 $('openContest').style.boxShadow = frameGlow;
 const track = $('productsGrid');
 function slideIndex() {
