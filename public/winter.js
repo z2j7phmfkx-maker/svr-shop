@@ -7,8 +7,14 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let width, height, flakes, frame, last, surfaces = [], measured = -Infinity;
   let touch = null;
-  const santa = new Image();
-  santa.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDAkWOSdw1tfcAAAC0ElEQVQ4y4WTXWiTZxTHf0/epB9p2iS1abRpmqZ2ptW5MQXdVruNKmW7mJ3Sovv+stTisKiIMMQNezHGQBiUXsjcJo6CTKayD9iGY7O58MKtoIulVEc/cE3W2ibNmuR9k/d5drFVWhf0f3vO78fhnOcR5E9l0OHYWmK1dpLWIZcjYmY7FUwBKR6Q1a8Ea4fOrKoxs49vMbP+NdJw+sxum0OupeDT+5ICqruCwdHpxkdl1uWTWZdPGi6fzLh8ssdWKs/aPGYQ20kBZUuYZTl7MFDbIWJ3QCkUIIRAAVMZWGmDpyhW72UTvdfQ3wewLpKhUKjrrcO9z3e0NjGvm8usSsG3P4b5+GgP+zJW4c5ZmlD/1u4KPP66A2/ueqHou8GrfPH5qWUCzWrlwLEPqT03QDz8GzmL2YKJAJS22GR3e3dPzmX8I6d6CdXXEDSi7K0vJqEElakYP399jurN2xj45ZvxqJQLc8gTAJb/eNsTK6S/ID7Gk8FKjOgtvOUleFbXosVv4ypSNJRqFEZv0NzTaXmp97gQQlQtFahENJYMBALUV5RxsO1pPE4HXw4O0bqhgf2tmwEoLCnH4arwb2zbU6WUal52BQEfpdPpQ90vtrOuLsDlayPUqSRR7xrWawtEKh7D6ani9AeH3nE43Q/N/DnxrpQyfXeJCrBoGg9vfx1bcSkqUcTA9+fpeOYNdHcZz4YauTl8nVQyMZhKJvoXOcuSCXLjsxm6X95JZbmT0MI0b8/cwWtXbG3axI4tj5DWcxKQ+V+hoOK51/bL4VhKmqYp06m0jMVi0jRNaWRz8sLvs7K6fu0P93Lakgn0+ExML/Kvb1m5yie8zkLsdjtGThL+I8knfSf+ilz5qdvQM5N5BYBKJePhidGIyyjzbdTcPm1szmA4+jefnexf+Krv+A5Dz4Tz/J//x1ZQ2N7c9upRQMzPTk/+euniEQWRfL3/AEXYGpEts7iHAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTA5VDIyOjU3OjI0KzAwOjAwFhbqqAAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0wOVQyMjo1NzoyNCswMDowMGdLUhQAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMDlUMjI6NTc6MzgrMDA6MDA7VBkhAAAAAElFTkSuQmCC';
+  // Prepare the 16px sprite synchronously so it is ready on the first frame.
+  const santa = document.createElement('canvas');
+  santa.width = santa.height = 16;
+  const spriteContext = santa.getContext('2d');
+  const pixels = spriteContext.createImageData(16, 16);
+  const rgba = atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWIQwMWSwQEL4sBwm+LAMFvgEAACMAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjXCEgz6MZHv37ODz9+x0m/voPG/1pBQz+KgAGngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAcZyEh2+spL/77EBv++xAb/voQG/74EBv+bwUN/qkFFf0hAAWaAQAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqXIfIP5zCA3+cwcM/nIHDP5zCA3+cggN/lkADf5xBQ3+rwUW/S4AB4AAAAAAAAAAAAAAAAAAAAAAJycnZ4mcqvbe4uX+0Nvi/tDb4v7Q2+L+0Nvi/s/a4v6Elab+FREV/twJGv4/AQm7AAAAAAAAAAAAAAAAAAAAADxESdjq8/r+oLbG/kRWY/5EVmP+RFZj/kRWY/5HWmf+uNjw/jVBTP7MBRr+OwMG/QAAAAEAAAAAAAAAAAAAAAAoMzvEbIKS/l85L/54a2f+f1pN/sl8Yf53aGP+dVdO/lZKS/5hfI/+PAEI3yMABeMAAAAAAAAAAAAAAAAAAAAFYUY54XJycv6ZWkX+clNE/pZsWP7en4H+elhI/oVfTf5+V07+aGRl/nlwbeF9g4fkAQEBGgAAAAAAAAAAAAAABFIuItSRkZH+vW5T/uSig/6re2T+iWJQ/sCKcP7zpYT+fldO/m9vd/6FgIH+sNLr/gAAAFcAAAAAAAAAAAAAAAABAACL+Pf3/mFQS/6Mcmr+TkRD/nBDNv5YWlz+hV1R/lpxgv5phpz+Cg0PahYcII8CAgIJAAAAAAAAAAAAAAAAAAAAi/r6+v6Nnqr+kqe3/k1jcv4WHCH+a4OW/n6UpP6iu83+fpKg/gAAAC0AAAAAAAAAAAAAAAAAAAAAAAAAAAEAAIfb6PL+9vn8/qi5xv50WF3+eQgO/oKNlf7Bz9r+8/f7/nWLnPwAAAArAAAAAAAAAAAAAAAAAAAAAAAAAAABAQAUSV5u/tfp9v79/f3+9/b3/unp6f79/f3++vv8/rDU7v4cJCq6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAxUbIHl+n7j91ef1/v39/f79/f3+9/n7/rzY7v5SanzoDA8ROgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAISoxjnWWrvm82vD+vNrw/rDR6f5VboHzAQAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBgdUQlVk0EJVZNE0Q0+0AQAAKwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==');
+  for (let i = 0; i < rgba.length; i++) pixels.data[i] = rgba.charCodeAt(i);
+  spriteContext.putImageData(pixels, 0, 0);
 
   function newFlake(y) {
     return { x: Math.random() * width, y, radius: 1.4 + Math.random() * 2.6,
@@ -75,7 +81,7 @@
         }
       }
       if (f.y > height + 5 || f.x < -8 || f.x > width + 8) { flakes[i] = newFlake(-5); continue; }
-      if (i % 3 === 0 && santa.complete && santa.naturalWidth) {
+      if (i % 3 === 0) {
         ctx.drawImage(santa, Math.round(f.x) - 8, Math.round(f.y) - 8, 16, 16);
         continue;
       }
