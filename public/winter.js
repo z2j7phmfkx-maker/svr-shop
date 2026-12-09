@@ -8,7 +8,7 @@
   let width, height, flakes, frame, last, surfaces = [], measured = -Infinity;
   let touch = null;
   const santa = new Image();
-  santa.src = 'public/pere-noel-16.png';
+  santa.src = 'pere-noel.png';
 
   function newFlake(y) {
     return { x: Math.random() * width, y, radius: 1.4 + Math.random() * 2.6,
