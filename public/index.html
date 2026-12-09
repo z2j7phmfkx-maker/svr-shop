@@ -1323,20 +1323,33 @@
     .product-badges { position: absolute; left: 12px; top: 12px; right: 135px; }
     .product-badges .badge { animation: none; background: #24202b; box-shadow: none; }
     @media (prefers-reduced-motion: reduce) { .product-face { transform: none; } }
+    html, body { background: #000; }
+    .winter-header { position: relative; isolation: isolate; overflow: hidden;
+      display: grid; place-items: center; padding: 8px 0; margin-bottom: 12px; }
+    .winter-header h1 { width: min(80vw, 350px); line-height: 0; mix-blend-mode: screen;
+      animation: logo-arrival .8s ease-out both; }
+    .winter-header img { width: 100%; height: auto; }
+    .logo-waves { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    .logo-waves i { grid-area: 1 / 1; width: min(90vw, 420px); aspect-ratio: 3.8;
+      border-radius: 50%; opacity: 0; background: radial-gradient(ellipse, #5645b855, #5645b888 62%, transparent 73%);
+      animation: logo-wave 3.6s cubic-bezier(.3,.55,.3,1) infinite; }
+    .logo-waves i:nth-child(2) { animation-delay: 1.2s; }
+    .logo-waves i:nth-child(3) { animation-delay: 2.4s; }
+    @keyframes logo-arrival { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes logo-wave { 0% { transform: scale(.28); opacity: 0; } 30% { opacity: .7; } 100% { transform: scale(1); opacity: 0; } }
+    #winterSnow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 99999; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .winter-header h1, .logo-waves i { animation: none; }
+      #winterSnow { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="header-wrapper">
-    <div class="header">
-      <div class="logo">
-        <div class="logo-text">דהר</div>
-      </div>
-      <div class="header-content">
-        <h1>SVR SHOP</h1>
-        <p>Découvre nos produits exclusifs</p>
-      </div>
-    </div>
-  </div>
+  <canvas id="winterSnow" aria-hidden="true"></canvas>
+  <header class="winter-header">
+    <div class="logo-waves" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1><img src="/svr-logo.webp" width="2048" height="644" alt="SVR Shop"></h1>
+  </header>
 
   <div class="concours-banner" id="concoursBanner" hidden>
     <div class="concours-content">
@@ -1453,5 +1466,6 @@
   </div>
 
   <script src="/app.js?v=carousel4" defer></script>
+  <script src="/winter.js" defer></script>
 </body>
 </html>
