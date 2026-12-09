@@ -7,6 +7,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let width, height, flakes, frame, last, surfaces = [], measured = -Infinity;
   let touch = null;
+  const santa = new Image();
+  santa.src = '/pere-noel-16.png';
 
   function newFlake(y) {
     return { x: Math.random() * width, y, radius: 1.4 + Math.random() * 2.6,
@@ -20,7 +22,9 @@
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    flakes = Array.from({ length: Math.min(68, Math.ceil(width / 13)) },
+    ctx.imageSmoothingEnabled = false;
+    const groups = Math.max(1, Math.min(22, Math.round(width / 39)));
+    flakes = Array.from({ length: groups * 3 },
       () => newFlake(Math.random() * height));
     measured = -Infinity;
   }
@@ -71,6 +75,10 @@
         }
       }
       if (f.y > height + 5 || f.x < -8 || f.x > width + 8) { flakes[i] = newFlake(-5); continue; }
+      if (i % 3 === 0 && santa.complete && santa.naturalWidth) {
+        ctx.drawImage(santa, Math.round(f.x) - 8, Math.round(f.y) - 8, 16, 16);
+        continue;
+      }
       for (let arm = 0; arm < 3; arm++) {
         const angle = f.phase + arm * Math.PI / 3 + now / 4500;
         const dx = f.radius * Math.cos(angle), dy = f.radius * Math.sin(angle);
