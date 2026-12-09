@@ -1359,18 +1359,17 @@
       .winter-header h1, .logo-waves i { animation: none; }
       #winterSnow { display: none; }
     }
-    #productsGrid { padding-block: 12px; }
+    #productsGrid { padding-block: 17px; }
     #productsGrid .product-card { overflow: visible; padding: 5px; }
     .product-face { border: 2px solid #5645B8; }
-   .product-face, #openContest {
-  box-shadow: 0 0 7px 0 #5645B8;
-}
+    .product-face, #openContest {
+      box-shadow: 0 0 7px 0 #5645B8, 0 0 17px 0 rgba(188, 178, 238, 0.48);
     }
     .contest-footer { width: min(100%, 260px); margin: 4px auto 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
     #openContest { display: block; width: 100%; padding: 0; overflow: hidden;
       background: #000; border: 0; border-radius: 16px; cursor: pointer; }
     #openContest img { display: block; width: 100%; height: auto; }
-    #openContest:focus-visible { outline: 2px solid #5645B8; outline-offset: 3px; }
+    #openContest:focus-visible { outline: 2px solid white; outline-offset: 3px; }
     #contestSheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 520px);
       max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain;
       background: #16131d; color: white; border: 1px solid #6959a1; border-radius: 22px 22px 0 0;
@@ -1485,7 +1484,7 @@
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-total">
-      <h3>Total : <span id="cartTotal">0&nbsp;,&nbsp;00&nbsp;€</span></h3>
+      <h3>Total : <span id="cartTotal">0€</span></h3>
     </div>
     <button class="btn-checkout" id="checkoutButton">Valider la commande</button>
     <button class="btn-continue" id="continueButton">Continuer vos achats</button>
@@ -1512,7 +1511,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=prix2" defer></script>
+  <script src="/app.js?v=glow-lavande-17" defer></script>
   <script src="/winter.js" defer></script>
 </body>
 </html>
