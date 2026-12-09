@@ -161,6 +161,7 @@ function loadProducts() {
     add.addEventListener('click', event => { event.stopPropagation(); openAddCartModal(product); });
     info.appendChild(add);
     face.append(image, badges, price, info);
+    face.style.boxShadow = frameGlow;
     card.appendChild(face);
     card.addEventListener('click', () => openProductModal(product));
     grid.appendChild(card);
@@ -171,6 +172,8 @@ function loadProducts() {
   if (!products.length) grid.appendChild(element('div', { text: 'Aucun produit trouvé' }));
 }
 
+const frameGlow = '0 0 7px 1px #5645B8';
+$('openContest').style.boxShadow = frameGlow;
 const track = $('productsGrid');
 function slideIndex() {
   if (track.children.length < 2) return 0;
