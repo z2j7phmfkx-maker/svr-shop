@@ -1,121 +1,201 @@
 {
   "products": [
     {
-      "id": 1,
-      "name": "GARY PAYTON🏀",
-      "category": "WEED",
-      "description": "Nommée d'après la star de la NBA, Gary Payton est une variété hybride issue du croisement sélectif de deux variétés parents à la puissante exceptionnelle. Gary Payton est non seulement puissante, mais elle vous permet aussi de rester concentré et productif, ce qui en fait un bon choix pour ceux qui veulent profiter des avantages récréatifs du cannabis tout en étant capables de mener à bien les tâches du quotidien. Gary Payton présente un profil de goûts et d'odeurs unique, dominé par de fortes notes de carburant et de plantes.",
-      "tariffs": "2g=20|10g=80|20g=150",
-      "promoTariffs": "",
-      "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1774652826/afk3zibwfrsabnlpotyi.jpg",
-      "gallery": [],
-      "videos": [
-        "https://res.cloudinary.com/diezs6eqa/video/upload/v1774652837/qbab4f1fxsns6hjnnpnc.mov"
-      ],
-      "createdAt": "2026-03-27T23:09:41.243Z",
-      "isNew": false,
-      "newUntil": "",
-      "allowCustomPrice": false
-    },
-    {
       "id": 1774653192399,
       "name": "AMNESIA🌿",
       "category": "WEED",
       "description": "L'Amnesia est une variété hybride à 70 % sativa et à 30 % indica. Le goût et l'odeur sont pratiquement identiques à ceux des variétés Haze d'origine. Ils sont épicés et possèdent des notes d'agrumes et une certaine douceur terreuse.",
-      "tariffs": "3g=20|10g=60|20g=120",
+      "tariffs": "3=20|10=60|20=120",
+      "costTariffs": "",
       "promoTariffs": "",
       "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1774653126/pimzdqqrxtpn3bfp37oj.jpg",
-      "gallery": [],
+      "stockUnit": "grams",
+      "stockQuantity": 300,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796821797/svr-shop/v1mgo63pa1pt8m9acg2v.jpg",
+      "gallery": [
+        "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822586/svr-shop/u3ylcmebjop3rsc2c78b.jpg"
+      ],
       "videos": [
         "https://res.cloudinary.com/diezs6eqa/video/upload/v1774653141/he8aykky9hmvv9wt2e1s.mov"
       ],
       "createdAt": "2026-03-28T07:48:23.208Z",
+      "tariffsLabel": "",
+      "allowCustomPrice": false,
       "isNew": false,
-      "newUntil": "",
-      "allowCustomPrice": false
+      "newUntil": ""
     },
     {
-      "id": 1774681270147,
-      "name": "120u FORBIDDEN⛔️",
-      "category": "HASH",
-      "description": "Le 120u désigne un tamis de 120 microns utilisé pour filtrer la résine : il laisse passer surtout les bonnes particules tout en retenant une partie des impuretés, ce qui donne une résine de bonne qualité. Le Forbidden est une variété de cannabis à dominance indica avec une concentration en THC très élevée à 21–23 %. Le Forbidden présente un riche profil terpénique lui donnant une odeur complexe dominée par des tons de fruits sucrés. Le goût est tout aussi fruité et rappelle les cerises mûres, les pamplemousses, les oranges et des fruits tropicaux.",
-      "tariffs": "3g=20|10g=50|20g=100",
-      "promoTariffs": "10g=40|20g=80",
-      "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1774681251/w7hii3tuk8of7hhpumqe.jpg",
-      "gallery": [],
-      "videos": [
-        "https://res.cloudinary.com/diezs6eqa/video/upload/v1774681264/r7tddpvzat9ruprt6ode.mov"
-      ],
-      "createdAt": "2026-03-28T07:49:33.531Z",
-      "isNew": false,
-      "allowCustomPrice": false
-    },
-    {
-      "id": 1774991687897,
-      "name": "RUNTZ⚡️",
-      "category": "HASH",
-      "description": "La Runtz est une résine obtenue en tamisant à sec les trichomes des fleurs de cannabis sans eau ni solvant. Elle offre un excellent ratio qualité-puissance avec des saveurs subtiles et une puissance remarquable pour les connaisseurs.",
-      "tariffs": "3g=20|10g=60|20g=110",
+      "id": 1796821940769,
+      "name": "RAINBOW SHERBET🌈",
+      "category": "WEED",
+      "description": "Cali Spain 🇪🇸\nLa Rainbow Sherbet est une variété issue du croisement entre Champagne et Blackberry. Elle se distingue par ses arômes fruités et sucrés, avec des notes de fruits rouges, d’agrumes et une touche crémeuse rappelant le sorbet. Son profil est gourmand, acidulé et légèrement frais, avec une belle complexité aromatique.",
+      "tariffs": "2=20|6=50|10=80|20=150",
+      "costTariffs": "",
       "promoTariffs": "",
       "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1774991629/iap1siqgibo9yrkyuu17.jpg",
+      "stockUnit": "units",
+      "stockQuantity": 400,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796821919/svr-shop/eytjn7b0d13ntyylm5ww.jpg",
       "gallery": [
-        "https://res.cloudinary.com/diezs6eqa/image/upload/v1774992680/gebdigm2okigur3xmzwi.jpg"
+        "https://res.cloudinary.com/diezs6eqa/image/upload/v1796821926/svr-shop/knw2fjksgjsal1tyoqtw.jpg"
       ],
-      "videos": [],
-      "createdAt": "2026-03-31T21:14:47.898Z",
-      "isNew": true,
-      "newUntil": "2026-04-07",
-      "allowCustomPrice": false
-    },
-    {
-      "id": 1774993351068,
-      "name": "SUNSET SHERBET 🍧",
-      "category": "HASH",
-      "description": "Le filtré Sunset Sherbet se distingue par ses arômes sucrés et fruités, avec des notes d’agrumes, de fruits rouges et une légère touche crémeuse. Fabriqué à partir de la variété Sunset Sherbet, il est obtenu par un procédé de filtration qui permet de récupérer principalement les trichomes tout en limitant les impuretés végétales, donnant une résine généralement plus propre et de bonne qualité.",
-      "tariffs": "2.5g=20|10g=70|20g=130",
-      "promoTariffs": "",
-      "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1783035559/svr-shop/wpafeflwps3qwlfiwesg.jpg",
-      "gallery": [],
       "videos": [
-        "https://res.cloudinary.com/diezs6eqa/video/upload/v1783035566/svr-shop/g1aezogdfdtebszvg8ct.mp4"
+        "https://res.cloudinary.com/diezs6eqa/video/upload/v1796821930/svr-shop/ac0bpnazeejlmjigwdr2.mp4"
       ],
-      "createdAt": "2026-03-31T21:42:31.068Z",
+      "createdAt": "2026-12-09T13:12:20.769Z",
       "tariffsLabel": "",
       "allowCustomPrice": false,
       "isNew": true,
-      "newUntil": "2026-04-10"
+      "newUntil": ""
+    },
+    {
+      "id": 1796822704861,
+      "name": "CHERRY DIESEL 🍒",
+      "category": "WEED",
+      "description": "La Cherry Diesel est connue pour son profil aromatique intense, associant des notes de cerise mûre et de fruits rouges à des nuances plus acidulées et légèrement terreuses. Elle tire également son caractère d’une touche caractéristique de type diesel, avec un fond puissant et complexe.\nSon nom reflète son mélange de douceur fruitée et de caractère affirmé.",
+      "tariffs": "1.2=20|2=30|3.2=40|4=50|5=60|6=70|7=80|8=90|10=100",
+      "costTariffs": "",
+      "promoTariffs": "",
+      "stock": "En stock",
+      "stockUnit": "grams",
+      "stockQuantity": 200,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822639/svr-shop/hq3dkgbemyy8f7b2vdxz.jpg",
+      "gallery": [
+        "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822644/svr-shop/cscmnhockoigzzwpgaaj.jpg"
+      ],
+      "videos": [
+        "https://res.cloudinary.com/diezs6eqa/video/upload/v1796822649/svr-shop/jgkusnx81ifkcy1rlvnt.mp4"
+      ],
+      "createdAt": "2026-12-09T13:25:04.861Z",
+      "tariffsLabel": "",
+      "allowCustomPrice": false,
+      "isNew": false,
+      "newUntil": ""
+    },
+    {
+      "id": 1796822849334,
+      "name": "BLUE GELATO 🫐",
+      "category": "WEED",
+      "description": "La Blue Gelato est une variété connue pour son profil aromatique gourmand, mêlant des notes sucrées et fruitées à des nuances crémeuses, avec une touche de fraîcheur rappelant les fruits rouges et les baies. Son nom évoque un univers doux et généreux, inspiré des desserts glacés.",
+      "tariffs": "1.5=20|2.7=30|3.6=40|4.5=50|5.5=60|6.5=70|8=80|10=90",
+      "costTariffs": "",
+      "promoTariffs": "",
+      "stock": "En stock",
+      "stockUnit": "units",
+      "stockQuantity": 200,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822785/svr-shop/xmsxeihgf4vzzokpe3ra.jpg",
+      "gallery": [
+        "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822790/svr-shop/jeurn3sfg0rlsrla86t0.jpg"
+      ],
+      "videos": [
+        "https://res.cloudinary.com/diezs6eqa/video/upload/v1796822795/svr-shop/hcjpu4hcinmolhpp21uj.mp4"
+      ],
+      "createdAt": "2026-12-09T13:27:29.334Z",
+      "tariffsLabel": "",
+      "allowCustomPrice": false,
+      "isNew": false,
+      "newUntil": ""
+    },
+    {
+      "id": 1796822963427,
+      "name": "SUPER BOOF 🌴",
+      "category": "WEED",
+      "description": "La Superboof est une variété issue du croisement entre Black Cherry Punch et Tropicana Cookies. Elle est connue pour ses arômes intenses d’orange, de mandarine et de fruits tropicaux, accompagnés de notes sucrées et légèrement crémeuses. Son profil est fruité, acidulé et gourmand, avec une belle complexité aromatique.",
+      "tariffs": "2=20|6=50|10=80|20=140",
+      "costTariffs": "",
+      "promoTariffs": "",
+      "stock": "En stock",
+      "stockUnit": "grams",
+      "stockQuantity": 150,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822936/svr-shop/psuwcluaqdgozrxeahsm.jpg",
+      "gallery": [
+        "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822953/svr-shop/el33qdb2zd2sbj3uxmwp.jpg"
+      ],
+      "videos": [
+        "https://res.cloudinary.com/diezs6eqa/video/upload/v1796822958/svr-shop/f29levhjriv1i7k5uuay.mp4"
+      ],
+      "createdAt": "2026-12-09T13:29:23.428Z",
+      "tariffsLabel": "",
+      "allowCustomPrice": false,
+      "isNew": false,
+      "newUntil": ""
+    },
+    {
+      "id": 1796822322536,
+      "name": "GORILLA RUNTZ 🦍",
+      "category": "HASH",
+      "description": "Filtré 90u sec, aux notes de baies mûres rappellent le raisin noir confit.\nLa note finale est plus terreuse, avec une pointe de diesel.",
+      "tariffs": "3=20|10=60|20=110",
+      "costTariffs": "",
+      "promoTariffs": "",
+      "stock": "En stock",
+      "stockUnit": "grams",
+      "stockQuantity": 400,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822224/svr-shop/dwepx5rozvujif6knwzu.jpg",
+      "gallery": [],
+      "videos": [],
+      "createdAt": "2026-12-09T13:18:42.536Z",
+      "tariffsLabel": "",
+      "allowCustomPrice": false,
+      "isNew": false,
+      "newUntil": ""
+    },
+    {
+      "id": 1796822529860,
+      "name": "MOUNTAIN GIANTS 🏔️ FRESH FROZEN ❄️",
+      "category": "HASH",
+      "description": "Le Frozen Forbidden Fruit se distingue par un profil aromatique fruité et gourmand, avec des notes de fruits tropicaux mûrs, de raisin et de baies sucrées. On retrouve généralement une douceur légèrement acidulée, accompagnée d’une sensation de fraîcheur qui lui donne un caractère fruité et complexe.",
+      "tariffs": "1.5=20|2.7=30|3.6=40|4.5=50|5.5=60|6.5=70|8=80|10=90",
+      "costTariffs": "",
+      "promoTariffs": "",
+      "stock": "En stock",
+      "stockUnit": "grams",
+      "stockQuantity": 66,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822497/svr-shop/oj66shtvhq6mowhzpqin.jpg",
+      "gallery": [
+        "https://res.cloudinary.com/diezs6eqa/image/upload/v1796822521/svr-shop/qe8yvyuyrjz9ppcgzv6w.jpg"
+      ],
+      "videos": [
+        "https://res.cloudinary.com/diezs6eqa/video/upload/v1796822526/svr-shop/nf5cuic3rsipxyjtjyt3.mp4"
+      ],
+      "createdAt": "2026-12-09T13:22:09.860Z",
+      "tariffsLabel": "",
+      "allowCustomPrice": false,
+      "isNew": true,
+      "newUntil": ""
     },
     {
       "id": 1779380085097,
       "name": "TABAC🚬",
       "category": "EXTRA",
-      "description": "Paquets de tabac par 20 venant principalement d'Espagne ou Afrique (Maroc, Sénégal, Côte d'ivoire…) selon les arrivages, on peut retrouver les classiques type Camel, Philipp Morris, Marlboro Red ou Light à voir aussi selon les arrivages ",
+      "description": "Paquets de tabac par 20 venant principalement d'Espagne ou Afrique (Maroc, Sénégal, Côte d'ivoire…) selon les arrivages, on peut retrouver les classiques type Camel, Philipp Morris, Marlboro Red ou Light à voir aussi selon les arrivages",
       "tariffs": "1=8|10=70",
+      "costTariffs": "",
       "promoTariffs": "",
-      "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1783037165/svr-shop/hhcz0mqyrhhucsylg7or.png",
+      "stock": "Rupture de stock",
+      "stockUnit": "units",
+      "stockQuantity": 0,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796823102/svr-shop/z0ggwxjeknwmulq6rzi9.png",
       "gallery": [],
       "videos": [],
       "createdAt": "2026-05-21T16:14:45.098Z",
       "tariffsLabel": "",
       "allowCustomPrice": false,
       "isNew": false,
-      "newUntil": "2026-05-29"
+      "newUntil": ""
     },
     {
       "id": 1780951205061,
       "name": "FEUILLES SLIM",
       "category": "EXTRA",
-      "description": "Paquets de feuilles slim OCB ",
+      "description": "Paquets de feuilles slim OCB",
       "tariffs": "1=2",
+      "costTariffs": "",
       "promoTariffs": "",
       "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1783037649/svr-shop/rzqf6gejnytozx9o3zye.png",
+      "stockUnit": "units",
+      "stockQuantity": 40,
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1796823089/svr-shop/vgq3hrffowmfxbrvwmkh.png",
       "gallery": [],
       "videos": [],
       "createdAt": "2026-06-08T20:40:05.063Z",
@@ -123,99 +203,6 @@
       "allowCustomPrice": false,
       "isNew": true,
       "newUntil": "2026-06-14"
-    },
-    {
-      "id": 1783036155288,
-      "name": "DOUBLE STATIC PLASMA POISON RUNTZ 🧪",
-      "category": "HASH",
-      "description": "Le “double static sift” est une technique utilisée pour améliorer la qualité du haschich. Le “static sift” consiste à utiliser l’électricité statique pour séparer la résine de la plante des petites impuretés comme les morceaux de feuilles. Quand on parle de “double static sift”, cela signifie que cette opération est réalisée deux fois de suite. La première fois permet déjà de nettoyer la résine, et la seconde sert à la purifier encore davantage. Le résultat est un produit plus propre, plus concentré et généralement de meilleure qualité.",
-      "tariffs": "1.2g=20|2g=30|2.7g=40|3.5g=50|4.5=60|5.5=70|6.5=80|7.5=90|8.7=100|10g=110",
-      "promoTariffs": "",
-      "stock": "Stock limité",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1783036138/svr-shop/wglfmdcbsduvbvabwrd8.jpg",
-      "gallery": [],
-      "videos": [
-        "https://res.cloudinary.com/diezs6eqa/video/upload/v1783036147/svr-shop/gtg2zrophebp2pzffrgc.mp4"
-      ],
-      "createdAt": "2026-07-02T23:49:15.288Z",
-      "tariffsLabel": "",
-      "allowCustomPrice": false,
-      "isNew": true,
-      "newUntil": ""
-    },
-    {
-      "id": 1784404431672,
-      "name": "CRITICAL MASS 🇦🇫",
-      "category": "WEED",
-      "description": "La Critical Mass est une variété connue pour ses arômes doux et sucrés, avec des notes de terre, d’épices et une légère touche fruitée. Elle est appréciée pour ses grosses têtes très résineuses et son profil aromatique riche.",
-      "tariffs": "2.5g=20|10g=70|20g=130",
-      "promoTariffs": "",
-      "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1784404405/svr-shop/k519klf5thtlvvavuilt.jpg",
-      "gallery": [],
-      "videos": [
-        "https://res.cloudinary.com/diezs6eqa/video/upload/v1784404412/svr-shop/thbr1gaogfn42u0hwkpi.mp4"
-      ],
-      "createdAt": "2026-07-18T19:53:51.672Z",
-      "tariffsLabel": "",
-      "allowCustomPrice": false,
-      "isNew": true,
-      "newUntil": ""
-    },
-    {
-      "id": 1784404625587,
-      "name": "SUPER SILVER HAZE 🥈",
-      "category": "WEED",
-      "description": "La Super Silver Haze est une variété connue pour ses arômes d’agrumes, de citron et d’épices, avec une légère touche boisée et terreuse. Elle est appréciée pour ses têtes résineuses et son profil aromatique frais et intense.",
-      "tariffs": "2.5g=20|10g=70|20g=130",
-      "promoTariffs": "",
-      "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1784404596/svr-shop/dbchqrcrmuf8nommagn8.jpg",
-      "gallery": [],
-      "videos": [
-        "https://res.cloudinary.com/diezs6eqa/video/upload/v1784404606/svr-shop/zgv5evdpojbeb4zgakz3.mp4"
-      ],
-      "createdAt": "2026-07-18T19:57:05.587Z",
-      "tariffsLabel": "",
-      "allowCustomPrice": false,
-      "isNew": true,
-      "newUntil": ""
-    },
-    {
-      "id": 1784404784924,
-      "name": "BANANA SHERBET 🍌",
-      "category": "WEED",
-      "description": "La Banana Sherbet est une variété connue pour ses arômes de banane mûre, de fruits tropicaux et de notes sucrées, avec une légère touche crémeuse. Elle est appréciée pour ses têtes résineuses et son profil aromatique gourmand et fruité.",
-      "tariffs": "2g=20|10g=80|20g=150",
-      "promoTariffs": "",
-      "stock": "Stock limité",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1784404755/svr-shop/b1fjlumenm5wych8m0qh.jpg",
-      "gallery": [],
-      "videos": [
-        "https://res.cloudinary.com/diezs6eqa/video/upload/v1784404781/svr-shop/oqbre5azim62gmiuqkwy.mp4"
-      ],
-      "createdAt": "2026-07-18T19:59:44.924Z",
-      "tariffsLabel": "",
-      "allowCustomPrice": false,
-      "isNew": true,
-      "newUntil": ""
-    },
-    {
-      "id": 1786111455801,
-      "name": "MONSTER CALIMOUSSE - JAUNE MOUSSEUX 🧽",
-      "category": "HASH",
-      "description": "Le Monster Calimousse – Jaune Mousseux se distingue par sa teinte jaune-beige, son aspect mousseux et sa texture souple et friable. Présenté comme élaboré à partir de génétiques californiennes, il affiche un profil aromatique annoncé comme intense et une forte teneur en THC.",
-      "tariffs": "3g=20|5g=30|10g=50|20g=90",
-      "promoTariffs": "",
-      "stock": "En stock",
-      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1786111361/svr-shop/v5fixyqwhurtgj5cgy1v.jpg",
-      "gallery": [],
-      "videos": [],
-      "createdAt": "2026-08-07T14:04:15.802Z",
-      "tariffsLabel": "",
-      "allowCustomPrice": false,
-      "isNew": true,
-      "newUntil": ""
     }
   ],
   "shop_settings": {
@@ -225,7 +212,71 @@
     "timezone": "Europe/Paris"
   },
   "concours": {
-    "description": ""
+    "active": true,
+    "description": "Les fêtes arrivent bientôt, nous vous avons organisé un petit concours de fin d’année 🎅🎁\n\nLes règles sont simples :\n\n🥇 La première place sera donnée à la personne qui a dépensé le plus ce mois-ci.\n👉 Valeur : 80\n\n🥈 La seconde place sera donnée à la personne qui aura passé le plus de commandes ce mois-ci.\n👉 Valeur : 50\n\n🥉 La troisième personne sera tirée au sort parmi toutes les commandes effectuées entre le 1/12 et le 25/12.\n👉 Valeur : 30\n\nLe concours prend effet le 1er décembre et le tirage au sort aura lieu le 25/12 👀\n\nLes lots seront à récupérer au plus tard en janvier.\n\nBonne chance 🍀"
   },
-  "orderCounter": 1063
+  "orderCounter": 1063,
+  "scheduledMessages": {
+    "opening": null,
+    "closing": null
+  },
+  "orders": [],
+  "financeEntries": [],
+  "activityLog": [
+    {
+      "id": "13957dbe-22f2-4296-8654-1a5d2e948e69",
+      "createdAt": "2026-12-09T13:12:28.422Z",
+      "action": "Catalogue mis à jour",
+      "detail": "12 produit(s)"
+    },
+    {
+      "id": "4fa04d12-a2df-4a02-b8d2-ee2cd6051cf6",
+      "createdAt": "2026-12-09T13:18:45.872Z",
+      "action": "Catalogue mis à jour",
+      "detail": "13 produit(s)"
+    },
+    {
+      "id": "0b6bfa21-99fd-4bc8-9408-1ba69ef35711",
+      "createdAt": "2026-12-09T13:22:12.601Z",
+      "action": "Catalogue mis à jour",
+      "detail": "6 produit(s)"
+    },
+    {
+      "id": "6db060f3-e429-4fe1-a391-cba3116c538c",
+      "createdAt": "2026-12-09T13:23:10.558Z",
+      "action": "Catalogue mis à jour",
+      "detail": "6 produit(s)"
+    },
+    {
+      "id": "6793c1ee-207d-46f3-bc5f-f34691448054",
+      "createdAt": "2026-12-09T13:25:06.737Z",
+      "action": "Catalogue mis à jour",
+      "detail": "7 produit(s)"
+    },
+    {
+      "id": "0ab72d37-ad39-40a6-818f-59787ae63049",
+      "createdAt": "2026-12-09T13:27:30.748Z",
+      "action": "Catalogue mis à jour",
+      "detail": "8 produit(s)"
+    },
+    {
+      "id": "6d503122-9957-412a-97de-e89a65fd9665",
+      "createdAt": "2026-12-09T13:29:28.901Z",
+      "action": "Catalogue mis à jour",
+      "detail": "9 produit(s)"
+    },
+    {
+      "id": "878368f2-1b4f-4e48-8e4e-07b9ceabea6b",
+      "createdAt": "2026-12-09T13:31:55.203Z",
+      "action": "Catalogue mis à jour",
+      "detail": "9 produit(s)"
+    }
+  ],
+  "adminSettings": {
+    "minimumDelivery": 50,
+    "shopEnabled": true,
+    "maintenanceMessage": "La boutique est momentanément indisponible.",
+    "openingMessage": "LA BOUTIQUE EST OUVERTE! 🛍️\n\nTu peux passer ta commande de 2 manières :\n\n1️⃣ En validant ton panier sur le site @svrshop_bot\n2️⃣ Directement avec nous sur @SVR_TOV\n\n⏰ Horaires: 14:00 - 00:00",
+    "closingMessage": "LA BOUTIQUE EST FERMÉE! 🌙\n\n⏰ Horaires: 14:00 - 00:00\n\nMerci à tous et bonne soirée! 💙"
+  }
 }
