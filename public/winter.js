@@ -8,7 +8,7 @@
   let width, height, flakes, frame, last, surfaces = [], measured = -Infinity;
   let touch = null;
   const santa = new Image();
-  santa.src = 'pere-noel.png';
+  santa.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDAkWOSdw1tfcAAAC0ElEQVQ4y4WTXWiTZxTHf0/epB9p2iS1abRpmqZ2ptW5MQXdVruNKmW7mJ3Sovv+stTisKiIMMQNezHGQBiUXsjcJo6CTKayD9iGY7O58MKtoIulVEc/cE3W2ibNmuR9k/d5drFVWhf0f3vO78fhnOcR5E9l0OHYWmK1dpLWIZcjYmY7FUwBKR6Q1a8Ea4fOrKoxs49vMbP+NdJw+sxum0OupeDT+5ICqruCwdHpxkdl1uWTWZdPGi6fzLh8ssdWKs/aPGYQ20kBZUuYZTl7MFDbIWJ3QCkUIIRAAVMZWGmDpyhW72UTvdfQ3wewLpKhUKjrrcO9z3e0NjGvm8usSsG3P4b5+GgP+zJW4c5ZmlD/1u4KPP66A2/ueqHou8GrfPH5qWUCzWrlwLEPqT03QDz8GzmL2YKJAJS22GR3e3dPzmX8I6d6CdXXEDSi7K0vJqEElakYP399jurN2xj45ZvxqJQLc8gTAJb/eNsTK6S/ID7Gk8FKjOgtvOUleFbXosVv4ypSNJRqFEZv0NzTaXmp97gQQlQtFahENJYMBALUV5RxsO1pPE4HXw4O0bqhgf2tmwEoLCnH4arwb2zbU6WUal52BQEfpdPpQ90vtrOuLsDlayPUqSRR7xrWawtEKh7D6ani9AeH3nE43Q/N/DnxrpQyfXeJCrBoGg9vfx1bcSkqUcTA9+fpeOYNdHcZz4YauTl8nVQyMZhKJvoXOcuSCXLjsxm6X95JZbmT0MI0b8/cwWtXbG3axI4tj5DWcxKQ+V+hoOK51/bL4VhKmqYp06m0jMVi0jRNaWRz8sLvs7K6fu0P93Lakgn0+ExML/Kvb1m5yie8zkLsdjtGThL+I8knfSf+ilz5qdvQM5N5BYBKJePhidGIyyjzbdTcPm1szmA4+jefnexf+Krv+A5Dz4Tz/J//x1ZQ2N7c9upRQMzPTk/+euniEQWRfL3/AEXYGpEts7iHAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTA5VDIyOjU3OjI0KzAwOjAwFhbqqAAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0wOVQyMjo1NzoyNCswMDowMGdLUhQAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMDlUMjI6NTc6MzgrMDA6MDA7VBkhAAAAAElFTkSuQmCC';
 
   function newFlake(y) {
     return { x: Math.random() * width, y, radius: 1.4 + Math.random() * 2.6,
