@@ -23,6 +23,11 @@ function parseNumericValue(value) {
   return Number.parseFloat(String(value ?? '').trim().replace(',', '.'));
 }
 
+function formatPrice(amount) {
+  const [whole, cents] = Number(amount).toFixed(2).split('.');
+  return `${whole}\u00a0,\u00a0${cents}\u00a0€`;
+}
+
 function parseTariffs(product) {
   const promotions = new Map();
   String(product.promoTariffs || '').split('|').filter(Boolean).forEach(entry => {
@@ -146,7 +151,7 @@ function loadProducts() {
 
     const firstTariff = parseTariffs(product)[0];
     const price = element('div', { className: 'product-price', text: 'À partir de ' });
-    price.appendChild(element('span', { text: firstTariff ? `${firstTariff.price.toFixed(2)}€` : 'N/A' }));
+    price.appendChild(element('span', { text: firstTariff ? `${formatPrice(firstTariff.price)}` : 'N/A' }));
 
     const unavailable = product.stock === 'Rupture de stock' || product.stock === 0;
     const add = element('button', { className: 'btn-add-cart', disabled: unavailable });
@@ -241,7 +246,7 @@ function openAddCartModal(product) {
   buttons.replaceChildren();
   for (const tariff of parseTariffs(product)) {
     const label = formatQuantity(product, tariff.size);
-    const button = element('button', { className: 'quantity-btn', text: `${label} - ${tariff.price.toFixed(2)}€${tariff.isPromo ? ' (promo)' : ''}` });
+    const button = element('button', { className: 'quantity-btn', text: `${label} - ${formatPrice(tariff.price)}${tariff.isPromo ? ' (promo)' : ''}` });
     button.addEventListener('click', () => {
       buttons.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
       button.classList.add('selected');
@@ -283,13 +288,13 @@ function updateCart() {
     const box = element('div', { className: 'cart-item' });
     box.appendChild(element('div', { className: 'cart-item-name', text: item.name }));
     const product = shopData.products.find(candidate => String(candidate.id) === String(item.productId)) || item;
-    box.appendChild(element('div', { className: 'cart-item-details', text: `${formatQuantity(product, item.grams)} - ${item.price.toFixed(2)}€` }));
+    box.appendChild(element('div', { className: 'cart-item-details', text: `${formatQuantity(product, item.grams)} - ${formatPrice(item.price)}` }));
     const row = element('div', { className: 'cart-item-quantity' });
     const minus = element('button', { text: '−' });
     const plus = element('button', { text: '+' });
     minus.addEventListener('click', () => { item.quantity > 1 ? item.quantity-- : cart.splice(index, 1); updateCart(); });
     plus.addEventListener('click', () => { if (item.quantity < 20) item.quantity++; updateCart(); });
-    row.append(minus, element('span', { text: `${item.quantity}x` }), plus, element('span', { text: `${(item.price * item.quantity).toFixed(2)}€` }));
+    row.append(minus, element('span', { text: `${item.quantity}x` }), plus, element('span', { text: `${formatPrice(item.price * item.quantity)}` }));
     box.appendChild(row);
     const remove = element('button', { className: 'cart-item-remove', text: 'Supprimer ✕' });
     remove.addEventListener('click', () => { cart.splice(index, 1); updateCart(); });
@@ -297,7 +302,7 @@ function updateCart() {
     container.appendChild(box);
   });
   $('cartCount').textContent = count;
-  $('cartTotal').textContent = `${total.toFixed(2)}€`;
+  $('cartTotal').textContent = `${formatPrice(total)}`;
   sessionStorage.setItem('cart', JSON.stringify(cart));
 }
 
@@ -310,7 +315,7 @@ function openDeliveryModal() {
   const container = $('deliveryOptionsContainer');
   container.replaceChildren();
   $('deliveryWarning').replaceChildren();
-  for (const option of [{ label: '🏪 Sur place', value: 'sur_place' }, { label: `🚚 Livraison (min. ${minimumDelivery}€)`, value: 'livraison' }]) {
+  for (const option of [{ label: '🏪 Sur place', value: 'sur_place' }, { label: `🚚 Livraison (min. ${formatPrice(minimumDelivery)})`, value: 'livraison' }]) {
     const disabled = option.value === 'livraison' && total < minimumDelivery;
     const button = element('button', { className: 'quantity-btn', text: option.label, disabled });
     button.addEventListener('click', () => {
@@ -320,7 +325,7 @@ function openDeliveryModal() {
     });
     container.appendChild(button);
   }
-  if (total < minimumDelivery) $('deliveryWarning').appendChild(element('div', { className: 'warning-message', text: `Livraison disponible à partir de ${minimumDelivery}€ (actuellement ${total.toFixed(2)}€).` }));
+  if (total < minimumDelivery) $('deliveryWarning').appendChild(element('div', { className: 'warning-message', text: `Livraison disponible à partir de ${formatPrice(minimumDelivery)} (actuellement ${formatPrice(total)}).` }));
   $('deliveryModal').classList.add('active');
 }
 
@@ -374,7 +379,7 @@ function openProductModal(product) {
   });
   const tariffs = $('modalTariffs');
   tariffs.replaceChildren(element('strong', { text: 'Tarifs :' }));
-  parseTariffs(product).forEach(t => tariffs.appendChild(element('div', { className: 'tariff-row', text: `${formatQuantity(product, t.size)} — ${t.price.toFixed(2)}€${t.isPromo ? ' (promo)' : ''}` })));
+  parseTariffs(product).forEach(t => tariffs.appendChild(element('div', { className: 'tariff-row', text: `${formatQuantity(product, t.size)} — ${formatPrice(t.price)}${t.isPromo ? ' (promo)' : ''}` })));
   const videos = $('modalVideos');
   videos.replaceChildren();
   (product.videos || []).forEach(source => {
