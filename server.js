@@ -78,12 +78,34 @@ const adminLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 30, standardHeade
 const loginLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 8, standardHeaders: 'draft-8', legacyHeaders: false });
 app.use('/api', apiLimiter);
 
+const holidayContestRules = `Les fêtes arrivent bientôt, nous vous avons organisé un petit concours de fin d’année 🎅🎁
+
+Les règles sont simples :
+
+🥇 La première place sera donnée à la personne qui a dépensé le plus ce mois-ci.
+👉 Valeur : 80
+
+🥈 La seconde place sera donnée à la personne qui aura passé le plus de commandes ce mois-ci.
+👉 Valeur : 50
+
+🥉 La troisième personne sera tirée au sort parmi toutes les commandes effectuées entre le 1/12 et le 25/12.
+👉 Valeur : 30
+
+Le concours prend effet le 1er décembre et le tirage au sort aura lieu le 25/12 👀
+
+Les lots seront à récupérer au plus tard en janvier.
+
+Bonne chance 🍀`;
+
 function loadData() {
   const parsed = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
   return {
     products: Array.isArray(parsed.products) ? parsed.products : [],
     shop_settings: parsed.shop_settings || {},
-    concours: parsed.concours || {},
+    concours: {
+      active: parsed.concours?.active ?? true,
+      description: parsed.concours?.description || holidayContestRules
+    },
     orderCounter: Number.isSafeInteger(parsed.orderCounter) ? parsed.orderCounter : 1000,
     scheduledMessages: parsed.scheduledMessages || { opening: null, closing: null },
     orders: Array.isArray(parsed.orders) ? parsed.orders : [],

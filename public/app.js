@@ -387,7 +387,13 @@ function openProductModal(product) {
   $('productModal').classList.add('active');
 }
 
-$('concoursBanner').addEventListener('click', () => { $('concoursBanner').classList.toggle('expanded'); $('concoursText').classList.toggle('expanded'); $('concoursPreview').classList.toggle('hidden'); });
+const contestSheet = $('contestSheet');
+$('openContest').addEventListener('click', () => contestSheet.showModal());
+contestSheet.addEventListener('click', event => {
+  if (event.target !== contestSheet) return;
+  const bounds = contestSheet.getBoundingClientRect();
+  if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right) contestSheet.close();
+});
 $('closeAddCartButton').addEventListener('click', closeAddCartModal);
 $('cancelAddCartButton').addEventListener('click', closeAddCartModal);
 $('confirmAddCartButton').addEventListener('click', confirmAddToCart);
