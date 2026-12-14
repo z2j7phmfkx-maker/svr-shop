@@ -140,6 +140,24 @@
       "isNew": false,
       "newUntil": ""
     },
+     {
+      "id": 1774681270147,
+      "name": "120u FORBIDDEN⛔️",
+      "category": "HASH",
+      "description": "Le 120u désigne un tamis de 120 microns utilisé pour filtrer la résine : il laisse passer surtout les bonnes particules tout en retenant une partie des impuretés, ce qui donne une résine de bonne qualité. Le Forbidden est une variété de cannabis à dominance indica avec une concentration en THC très élevée à 21–23 %. Le Forbidden présente un riche profil terpénique lui donnant une odeur complexe dominée par des tons de fruits sucrés. Le goût est tout aussi fruité et rappelle les cerises mûres, les pamplemousses, les oranges et des fruits tropicaux.",
+      "tariffs": "3g=20|10g=50|20g=100",
+      "promoTariffs": "10g=40|20g=80",
+      "stock": "En stock",
+      "image": "https://res.cloudinary.com/diezs6eqa/image/upload/v1774681251/w7hii3tuk8of7hhpumqe.jpg",
+      "gallery": [],
+      "videos": [
+        "https://res.cloudinary.com/diezs6eqa/video/upload/v1774681264/r7tddpvzat9ruprt6ode.mov"
+      ],
+      "createdAt": "2026-03-28T07:49:33.531Z",
+      "isNew": false,
+      "allowCustomPrice": false
+    },
+
     {
       "id": 1796822529860,
       "name": "MOUNTAIN GIANTS 🏔️ FRESH FROZEN ❄️",
