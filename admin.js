@@ -186,6 +186,8 @@ function renderProducts() {
     nameBlock.appendChild(node('strong', { text: product.name }));
     const meta = node('div', { className: 'product-meta' });
     meta.append(pill(product.category));
+    const specs = [product.micron, product.texture].filter(Boolean).join(' · ');
+    if (specs) meta.append(pill(specs));
     if (product.promoTariffs) meta.appendChild(pill('Promo', 'promo'));
     if (product.stock === 'Stock limité') meta.appendChild(pill(product.stockUnit === 'grams' ? 'Presque à sec' : 'Stock limité', product.stockUnit === 'grams' ? 'out' : 'limited'));
     if (product.stock === 'Rupture de stock') meta.appendChild(pill('Rupture', 'out'));
@@ -278,6 +280,8 @@ function openProductDialog(index = null) {
   $('productStock').value = typeof product?.stock === 'string' ? product.stock : 'En stock';
   $('productStockUnit').value = product?.stockUnit || ((product?.category === 'WEED' || product?.category === 'HASH') ? 'grams' : 'units');
   $('productStockQuantity').value = Number.isFinite(product?.stockQuantity) ? product.stockQuantity : '';
+  $('productMicron').value = product?.micron || '';
+  $('productTexture').value = product?.texture || '';
   $('productDescription').value = product?.description || '';
   updateDescriptionCount();
   $('productImage').value = product?.image || '';
@@ -372,6 +376,8 @@ function saveProductFromForm(event) {
       id: existing?.id ?? Date.now(),
       name: $('productName').value.trim(),
       category: $('productCategory').value,
+      micron: $('productMicron').value,
+      texture: $('productTexture').value,
       description: $('productDescription').value.trim(),
       tariffs,
       costTariffs,

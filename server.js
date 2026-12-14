@@ -297,6 +297,8 @@ const productSchema = z.object({
   id: z.union([z.string().min(1).max(80), z.number().int().nonnegative()]),
   name: z.string().trim().min(1).max(120),
   category: z.enum(['WEED', 'HASH', 'EXTRA']),
+  micron: z.enum(['', '73u', '90u', '120u']).optional(),
+  texture: z.enum(['', 'CASSANT', 'GRAS']).optional(),
   description: z.string().max(5000).default(''),
   tariffs: z.string().trim().min(3).max(1000),
   costTariffs: z.string().max(1000).optional().default(''),
